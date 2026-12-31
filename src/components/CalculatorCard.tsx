@@ -51,13 +51,13 @@ export function CalculatorCard({
   return (
     <section
       aria-labelledby="calc-heading"
-      className="rounded-3xl border border-[#E7E5E4] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]"
+      className="rounded-3xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#161B18] p-4 sm:p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] dark:shadow-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <label
           id="calc-heading"
           htmlFor="brl-amount-input"
-          className="font-display text-base sm:text-lg font-bold text-[#1C1917]"
+          className="font-display text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F3F4F2]"
         >
           Monto a pagar en Brasil (R$)
         </label>
@@ -66,7 +66,7 @@ export function CalculatorCard({
           <div
             role="group"
             aria-label="Moneda global"
-            className="inline-flex items-center rounded-lg bg-[#FAF9F6] p-1 border border-[#E7E5E4]"
+            className="inline-flex items-center rounded-lg bg-[#FAF9F6] dark:bg-[#0E1110] p-1 border border-[#E7E5E4] dark:border-[#2A332E]"
           >
             {(['USD', 'EUR'] as GlobalCurrency[]).map((cur) => (
               <button
@@ -75,8 +75,8 @@ export function CalculatorCard({
                 onClick={() => onGlobalCurrencyChange(cur)}
                 className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   globalCurrency === cur
-                    ? 'bg-white text-[#006B3F] shadow-sm'
-                    : 'text-[#57534E] hover:text-[#1C1917]'
+                    ? 'bg-white dark:bg-[#1F2622] text-[#006B3F] dark:text-[#34D399] shadow-sm'
+                    : 'text-[#57534E] dark:text-[#A3ACA6] hover:text-[#1C1917] dark:hover:text-[#F3F4F2]'
                 }`}
               >
                 {cur}
@@ -87,9 +87,9 @@ export function CalculatorCard({
       </div>
 
       {/* Main fintech numeric input */}
-      <div className="relative flex items-center rounded-2xl border-2 border-[#E7E5E4] bg-[#FAF9F6] px-4 py-3 transition-colors focus-within:border-[#006B3F] focus-within:bg-white">
+      <div className="relative flex items-center rounded-2xl border-2 border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6] dark:bg-[#0E1110] px-4 py-3 transition-colors focus-within:border-[#006B3F] dark:focus-within:border-[#34D399] focus-within:bg-white dark:focus-within:bg-[#121714]">
         <span
-          className="mr-3 select-none font-display text-2xl sm:text-3xl font-extrabold text-[#006B3F]"
+          className="mr-3 select-none font-display text-2xl sm:text-3xl font-extrabold text-[#006B3F] dark:text-[#34D399]"
           aria-hidden="true"
         >
           R$
@@ -105,14 +105,14 @@ export function CalculatorCard({
             const next = e.target.value.replace(/[^0-9.,]/g, '');
             onInputChange(next);
           }}
-          className="w-full bg-transparent font-display font-tabular text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1C1917] placeholder:text-[#A8A29E] focus:outline-none"
+          className="w-full bg-transparent font-display font-tabular text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1C1917] dark:text-[#F3F4F2] placeholder:text-[#A8A29E] dark:placeholder:text-[#5E6862] focus:outline-none"
         />
         {brlInput.length > 0 && (
           <button
             type="button"
             onClick={() => onInputChange('')}
             aria-label="Limpiar monto en reales"
-            className="ml-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#78716C] transition-colors hover:bg-[#E7E5E4]/60 hover:text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F]"
+            className="ml-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#78716C] dark:text-[#A3ACA6] transition-colors hover:bg-[#E7E5E4]/60 dark:hover:bg-[#242D28] hover:text-[#1C1917] dark:hover:text-[#F3F4F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -126,7 +126,7 @@ export function CalculatorCard({
           onClick={() => scrollPresets(-1)}
           disabled={!canScrollLeft}
           aria-label="Deslizar montos hacia la izquierda"
-          className="hidden sm:inline-flex h-9 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E7E5E4] bg-white text-[#57534E] transition-colors hover:border-[#006B3F]/45 hover:text-[#006B3F] disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F]"
+          className="hidden sm:inline-flex h-9 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#1F2622] text-[#57534E] dark:text-[#A3ACA6] transition-colors hover:border-[#006B3F]/45 dark:hover:border-[#34D399]/50 hover:text-[#006B3F] dark:hover:text-[#34D399] disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399]"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -148,12 +148,12 @@ export function CalculatorCard({
                   type="button"
                   onClick={() => onSelectPreset(preset)}
                   aria-pressed={isActive}
-                  className={`min-h-[42px] shrink-0 snap-start rounded-xl border px-3.5 text-xs sm:text-sm font-bold font-tabular transition-all duration-150 whitespace-nowrap active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] ${
+                  className={`min-h-[42px] shrink-0 snap-start rounded-xl border px-3.5 text-xs sm:text-sm font-bold font-tabular transition-all duration-150 whitespace-nowrap active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399] ${
                     isActive
                       ? 'border-[#006B3F] bg-[#006B3F] text-white shadow-sm'
                       : isPrimary
-                        ? 'border-[#006B3F]/45 bg-[#E8F3EE]/70 text-[#006B3F] hover:border-[#006B3F] hover:bg-[#E8F3EE]'
-                        : 'border-[#E7E5E4] bg-[#FAF9F6] text-[#1C1917] hover:border-[#006B3F]/40 hover:bg-[#E8F3EE]/60'
+                        ? 'border-[#006B3F]/45 dark:border-[#34D399]/40 bg-[#E8F3EE]/70 dark:bg-[#143024] text-[#006B3F] dark:text-[#6EE7B7] hover:border-[#006B3F] dark:hover:border-[#34D399] hover:bg-[#E8F3EE] dark:hover:bg-[#193D2E]'
+                        : 'border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6] dark:bg-[#1F2622] text-[#1C1917] dark:text-[#E5E9E6] hover:border-[#006B3F]/40 dark:hover:border-[#34D399]/45 hover:bg-[#E8F3EE]/60 dark:hover:bg-[#143024]/70'
                   }`}
                 >
                   R$ {preset}
@@ -164,13 +164,13 @@ export function CalculatorCard({
           {canScrollLeft && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-white to-transparent"
+              className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-white dark:from-[#161B18] to-transparent"
             />
           )}
           {canScrollRight && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-white to-transparent"
+              className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-white dark:from-[#161B18] to-transparent"
             />
           )}
         </div>
@@ -180,39 +180,39 @@ export function CalculatorCard({
           onClick={() => scrollPresets(1)}
           disabled={!canScrollRight}
           aria-label="Deslizar montos hacia la derecha"
-          className="hidden sm:inline-flex h-9 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E7E5E4] bg-white text-[#57534E] transition-colors hover:border-[#006B3F]/45 hover:text-[#006B3F] disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F]"
+          className="hidden sm:inline-flex h-9 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#1F2622] text-[#57534E] dark:text-[#A3ACA6] transition-colors hover:border-[#006B3F]/45 dark:hover:border-[#34D399]/50 hover:text-[#006B3F] dark:hover:text-[#34D399] disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399]"
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
       {/* Compact reference rates line (zero orphan separators) */}
-      <div className="mt-3.5 pt-3 border-t border-[#E7E5E4] grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-x-4 gap-y-1.5 text-xs text-[#57534E] font-tabular">
+      <div className="mt-3.5 pt-3 border-t border-[#E7E5E4] dark:border-[#2A332E] grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-x-4 gap-y-1.5 text-xs text-[#57534E] dark:text-[#A3ACA6] font-tabular">
         {countryConfig.code === 'AR' ? (
           <>
             <span className="whitespace-nowrap">
-              Oficial <strong className="font-semibold text-[#1C1917]">{formatMoney(snapshot.dolar.oficial, '$', 'es-AR', 0)}</strong>
+              Oficial <strong className="font-semibold text-[#1C1917] dark:text-[#F3F4F2]">{formatMoney(snapshot.dolar.oficial, '$', 'es-AR', 0)}</strong>
             </span>
             <span className="whitespace-nowrap">
-              MEP <strong className="font-semibold text-[#1C1917]">{formatMoney(snapshot.dolar.mep, '$', 'es-AR', 0)}</strong>
+              MEP <strong className="font-semibold text-[#1C1917] dark:text-[#F3F4F2]">{formatMoney(snapshot.dolar.mep, '$', 'es-AR', 0)}</strong>
             </span>
             <span className="whitespace-nowrap">
-              Tarjeta <strong className="font-semibold text-[#1C1917]">{formatMoney(snapshot.dolar.tarjeta, '$', 'es-AR', 0)}</strong>
+              Tarjeta <strong className="font-semibold text-[#1C1917] dark:text-[#F3F4F2]">{formatMoney(snapshot.dolar.tarjeta, '$', 'es-AR', 0)}</strong>
             </span>
             <span className="whitespace-nowrap">
-              USD/BRL <strong className="font-semibold text-[#1C1917]">{snapshot.usdBrl.toFixed(2)}</strong>
+              USD/BRL <strong className="font-semibold text-[#1C1917] dark:text-[#F3F4F2]">{snapshot.usdBrl.toFixed(2)}</strong>
             </span>
           </>
         ) : (
           <>
             <span className="whitespace-nowrap">
-              USD/BRL <strong className="font-semibold text-[#1C1917]">{snapshot.usdBrl.toFixed(2)}</strong>
+              USD/BRL <strong className="font-semibold text-[#1C1917] dark:text-[#F3F4F2]">{snapshot.usdBrl.toFixed(2)}</strong>
             </span>
             <span className="whitespace-nowrap">
-              USDT/BRL <strong className="font-semibold text-[#1C1917]">{snapshot.usdtBrl.toFixed(2)}</strong>
+              USDT/BRL <strong className="font-semibold text-[#1C1917] dark:text-[#F3F4F2]">{snapshot.usdtBrl.toFixed(2)}</strong>
             </span>
             <span className="whitespace-nowrap">
-              Moneda <strong className="font-semibold text-[#1C1917]">{countryConfig.currency}</strong>
+              Moneda <strong className="font-semibold text-[#1C1917] dark:text-[#F3F4F2]">{countryConfig.currency}</strong>
             </span>
           </>
         )}

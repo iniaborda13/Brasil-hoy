@@ -3,17 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Brasil Hoy — Tu cambio inteligente en Brasil</title>
-    <meta name="description" content="Compará Pix en Belo, Lemon, Fiwind, Mercado Pago, Ualá y tarjetas en tiempo real para saber cómo te conviene pagar hoy en Brasil." />
-    <meta property="og:title" content="Brasil Hoy — Tu cambio inteligente en Brasil" />
-    <meta property="og:description" content="Calculá cuánto pagás en reales con Pix, débito o crédito antes de pasar la tarjeta. Ideal para turistas en Brasil." />
+    <title>Brasilhoy | Cotización Real Pix vs Tarjeta, Playas Habilitadas y Clima</title>
+    <meta
+      name="description"
+      content="Compará en vivo el real con Pix vs tarjeta en Brasil, revisá playas habilitadas en el mapa oficial y mirá el clima hoy. ¡Ahorrá en tu viaje!"
+    />
+    <meta
+      name="keywords"
+      content="brasilhoy, brasil hoy, cotización real hoy, pix vs tarjeta brasil, cambio real peso argentino, playas habilitadas brasil, balneabilidad santa catarina, clima brasil hoy, florianópolis, garopaba, bombinhas, praia do rosa, torres, tramandaí"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Brasil Hoy" />
+    <link rel="canonical" href="https://brasil-hoy.vercel.app/" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Brasil Hoy" />
+    <meta property="og:url" content="https://brasil-hoy.vercel.app/" />
+    <meta property="og:title" content="Brasilhoy | Cotización Real Pix vs Tarjeta, Playas Habilitadas y Clima" />
+    <meta
+      property="og:description"
+      content="Compará en vivo el real con Pix vs tarjeta en Brasil, revisá playas habilitadas en el mapa oficial y mirá el clima hoy. ¡Ahorrá en tu viaje!"
+    />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://brasil-hoy.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Brasil Hoy — Cotización real Pix vs tarjeta, playas habilitadas y clima en Brasil"
+    />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Brasilhoy | Cotización Real Pix vs Tarjeta, Playas Habilitadas y Clima" />
+    <meta
+      name="twitter:description"
+      content="Compará en vivo el real con Pix vs tarjeta en Brasil, revisá playas habilitadas en el mapa oficial y mirá el clima hoy. ¡Ahorrá en tu viaje!"
+    />
+    <meta name="twitter:image" content="https://brasil-hoy.vercel.app/og-image.png" />
     <meta name="theme-color" content="#006B3F" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Brasil Hoy" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Brasil Hoy",
+        "alternateName": "Brasilhoy",
+        "url": "https://brasil-hoy.vercel.app/",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "All",
+        "inLanguage": "es-AR",
+        "description": "Compará en vivo el real con Pix vs tarjeta en Brasil, revisá playas habilitadas en el mapa oficial y consultá el clima actualizado en tus destinos favoritos.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "ARS"
+        }
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,9 +70,27 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        var raw = localStorage.getItem('realhoy_settings_v1');
+        var s = raw ? JSON.parse(raw) : null;
+        var theme = s && s.theme ? s.theme : 'light';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = theme === 'dark' || (theme === 'system' && prefersDark);
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#0E1110');
+        }
+        if (s && s.motionPreference === 'reduced') {
+          document.documentElement.classList.add('reduce-motion');
+        }
+      } catch (e) {}
+    </script>
     <!-- PEGAR AQUÍ CÓDIGO DE ANUNCIO (Head global de AdSense / Adsterra / Monetag si aplica) -->
   </head>
-  <body class="bg-[#FAF9F6] text-[#1C1917] antialiased selection:bg-[#006B3F]/15 selection:text-[#006B3F]">
+  <body class="bg-[#FAF9F6] text-[#1C1917] dark:bg-[#0E1110] dark:text-[#F3F4F2] antialiased selection:bg-[#006B3F]/15 selection:text-[#006B3F] dark:selection:bg-[#34D399]/25 dark:selection:text-[#6EE7B7]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,4 +1,5 @@
 import type { MascotCharacter, TravelTip, WeatherResponse } from '../types/travel';
+import { formatTemperature, type TemperatureUnit } from './settings';
 
 export interface WeatherCodeInfo {
   label: string;
@@ -106,21 +107,25 @@ export function getWeatherMoodMeta(
 
 export function getUvCategory(uv: number): { label: string; colorClass: string } {
   const safe = Number.isFinite(uv) ? Math.max(0, uv) : 0;
-  if (safe >= 11) return { label: 'Extremo', colorClass: 'text-[#991B1B]' };
-  if (safe >= 8) return { label: 'Muy alto', colorClass: 'text-[#B91C1C]' };
-  if (safe >= 6) return { label: 'Alto', colorClass: 'text-[#C2410C]' };
-  if (safe >= 3) return { label: 'Moderado', colorClass: 'text-[#B45309]' };
-  return { label: 'Bajo', colorClass: 'text-[#006B3F]' };
+  if (safe >= 11) return { label: 'Extremo', colorClass: 'text-[#991B1B] dark:text-[#FCA5A5]' };
+  if (safe >= 8) return { label: 'Muy alto', colorClass: 'text-[#B91C1C] dark:text-[#F87171]' };
+  if (safe >= 6) return { label: 'Alto', colorClass: 'text-[#C2410C] dark:text-[#FB923C]' };
+  if (safe >= 3) return { label: 'Moderado', colorClass: 'text-[#B45309] dark:text-[#FBBF24]' };
+  return { label: 'Bajo', colorClass: 'text-[#006B3F] dark:text-[#34D399]' };
 }
 
 /**
  * Generates clear, actionable clothing and health recommendations for tourists
  * based on current conditions, UV index, wind, rain, and tonight's temperature drop.
  */
-export function buildTravelTips(weather: WeatherResponse): TravelTip[] {
+export function buildTravelTips(
+  weather: WeatherResponse,
+  temperatureUnit: TemperatureUnit = 'C',
+): TravelTip[] {
   const tips: TravelTip[] = [];
   const { current, daily, hourly } = weather;
   const today = daily[0];
+  const fmtTemp = (celsius: number) => `${formatTemperature(celsius, temperatureUnit)}${temperatureUnit}`;
 
   const maxUvToday = today ? Math.max(current.uvIndex, today.uvIndexMax) : current.uvIndex;
   const maxRainNext6h = hourly
@@ -180,7 +185,7 @@ export function buildTravelTips(weather: WeatherResponse): TravelTip[] {
       icon: 'jacket',
       severity: 'caution',
       title: 'Salí con campera o buzo liviano',
-      detail: `Hacen ${Math.round(current.temperature)}°C de noche y puede bajar hasta ${Math.round(minNightTemp)}°C cerca de la costa.`,
+      detail: `Hacen ${fmtTemp(current.temperature)} de noche y puede bajar hasta ${fmtTemp(minNightTemp)} cerca de la costa.`,
     });
   } else if (tempDrop >= 6 || minNightTemp <= 19) {
     tips.push({
@@ -188,7 +193,7 @@ export function buildTravelTips(weather: WeatherResponse): TravelTip[] {
       icon: 'jacket',
       severity: 'caution',
       title: 'Va a refrescar a la noche: llevá abrigo',
-      detail: `De ${Math.round(current.temperature)}°C ahora baja a ${Math.round(minNightTemp)}°C. Un buzo o rompevientos te salva si volvés tarde.`,
+      detail: `De ${fmtTemp(current.temperature)} ahora baja a ${fmtTemp(minNightTemp)}. Un buzo o rompevientos te salva si volvés tarde.`,
     });
   }
 
@@ -219,7 +224,7 @@ export function buildTravelTips(weather: WeatherResponse): TravelTip[] {
       id: 'heat-water',
       icon: 'water',
       severity: 'caution',
-      title: `Mucho calor (ST ${Math.round(current.feelsLike)}°C)`,
+      title: `Mucho calor (ST ${fmtTemp(current.feelsLike)})`,
       detail:
         'Tomá agua seguido incluso sin sed, alterná playa con sombra y evitá caminar largo tramo al sol del mediodía.',
     });
@@ -244,7 +249,7 @@ export function buildTravelTips(weather: WeatherResponse): TravelTip[] {
       icon: 'beach',
       severity: 'good',
       title: 'Condiciones agradables para salir',
-      detail: `Temperatura cómoda (${Math.round(current.temperature)}°C), viento moderado y baja chance de lluvia. ¡Buen momento para disfrutar tus vacaciones!`,
+      detail: `Temperatura cómoda (${fmtTemp(current.temperature)}), viento moderado y baja chance de lluvia. ¡Buen momento para disfrutar tus vacaciones!`,
     });
   }
 
@@ -255,6 +260,12 @@ export const POPULAR_BRAZIL_CITIES = [
   { name: 'Florianópolis', state: 'SC', lat: -27.5954, lng: -48.548 },
   { name: 'Balneário Camboriú', state: 'SC', lat: -26.9906, lng: -48.6348 },
   { name: 'Bombinhas', state: 'SC', lat: -27.1394, lng: -48.4906 },
+  { name: 'Garopaba', state: 'SC', lat: -28.0273, lng: -48.6139 },
+  { name: 'Siriú', state: 'SC', lat: -27.9761, lng: -48.6287 },
+  { name: 'Ferrugem', state: 'SC', lat: -28.0792, lng: -48.6317 },
+  { name: 'Praia do Rosa', state: 'SC', lat: -28.1288, lng: -48.6456 },
+  { name: 'Torres', state: 'RS', lat: -29.3353, lng: -49.7269 },
+  { name: 'Tramandaí', state: 'RS', lat: -30.01, lng: -50.1516 },
   { name: 'Río de Janeiro', state: 'RJ', lat: -22.9068, lng: -43.1729 },
   { name: 'Búzios', state: 'RJ', lat: -22.7469, lng: -41.8817 },
   { name: 'Arraial do Cabo', state: 'RJ', lat: -22.9661, lng: -42.0278 },

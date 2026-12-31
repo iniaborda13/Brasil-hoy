@@ -125,9 +125,9 @@ export function CharacterSelectorMenu({
         <div
           role="menu"
           aria-label="Seleccionar personaje"
-          className="absolute right-0 top-[calc(100%+8px)] z-40 w-60 overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white p-1.5 text-[#1C1917] shadow-[0_14px_34px_-10px_rgba(28,25,23,0.3)]"
+          className="absolute right-0 top-[calc(100%+8px)] z-40 w-60 overflow-hidden rounded-2xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#161B18] p-1.5 text-[#1C1917] dark:text-[#F3F4F2] shadow-[0_14px_34px_-10px_rgba(28,25,23,0.3)]"
         >
-          <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-wide text-[#78716C]">
+          <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-wide text-[#78716C] dark:text-[#8B9690]">
             Elegí tu personaje
           </p>
           {CHARACTER_ITEMS.map((item) => {
@@ -142,17 +142,19 @@ export function CharacterSelectorMenu({
                   onChange(item.id);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] ${
-                  selected ? 'bg-[#E8F3EE] text-[#005230]' : 'hover:bg-[#FAF9F6] text-[#1C1917]'
+                className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399] ${
+                  selected
+                    ? 'bg-[#E8F3EE] dark:bg-[#143024] text-[#005230] dark:text-[#6EE7B7]'
+                    : 'hover:bg-[#FAF9F6] dark:hover:bg-[#1F2622] text-[#1C1917] dark:text-[#F3F4F2]'
                 }`}
               >
                 <JerseySwatch id={item.id} />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-bold leading-tight">{item.name}</p>
-                  <p className="text-[11px] text-[#57534E] leading-tight mt-0.5">{item.subtitle}</p>
+                  <p className="text-[11px] text-[#57534E] dark:text-[#A3ACA6] leading-tight mt-0.5">{item.subtitle}</p>
                 </div>
                 {selected && (
-                  <Check className="h-4 w-4 shrink-0 text-[#006B3F]" aria-hidden="true" />
+                  <Check className="h-4 w-4 shrink-0 text-[#006B3F] dark:text-[#34D399]" aria-hidden="true" />
                 )}
               </button>
             );

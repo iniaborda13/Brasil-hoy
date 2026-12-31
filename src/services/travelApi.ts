@@ -1,6 +1,6 @@
 import type { BeachesResponse, GeocodeResult, MascotCharacter, WeatherResponse } from '../types/travel';
 
-const BEACH_CACHE_KEY = 'realhoy_beaches_cache_v1';
+const BEACH_CACHE_KEY = 'realhoy_beaches_cache_v2';
 const WEATHER_CACHE_KEY = 'realhoy_weather_cache_v1';
 const LAST_LOCATION_KEY = 'realhoy_weather_location_v1';
 const MASCOT_KEY = 'realhoy_mascot_v1';

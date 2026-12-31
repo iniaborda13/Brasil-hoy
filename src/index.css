@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -23,6 +24,11 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html.dark {
+    background-color: #0E1110;
+    color: #F3F4F2;
+  }
+
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
   }
@@ -44,6 +50,10 @@
 .copacabana-pattern {
   background-image: url("data:image/svg+xml,%3Csvg width='96' height='36' viewBox='0 0 96 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 18 Q 24 0, 48 18 T 96 18' fill='none' stroke='%231C1917' stroke-width='4.5' stroke-opacity='0.04' stroke-linecap='round'/%3E%3Cpath d='M0 30 Q 24 12, 48 30 T 96 30' fill='none' stroke='%231C1917' stroke-width='2.5' stroke-opacity='0.03' stroke-linecap='round'/%3E%3C/svg%3E");
   background-size: 96px 36px;
+}
+
+.dark .copacabana-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='36' viewBox='0 0 96 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 18 Q 24 0, 48 18 T 96 18' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-opacity='0.035' stroke-linecap='round'/%3E%3Cpath d='M0 30 Q 24 12, 48 30 T 96 30' fill='none' stroke='%2334D399' stroke-width='2.5' stroke-opacity='0.035' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* Subtle wave texture for Jungle Green hero card */
@@ -72,10 +82,23 @@ input[type="number"] {
   }
 }
 
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 /* Native dialog backdrop transition */
 dialog::backdrop {
   background: rgba(28, 25, 23, 0.45);
   backdrop-filter: blur(4px);
+}
+.dark dialog::backdrop {
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(5px);
 }
 
 /* Keep Leaflet map controls under sticky header and modals */
@@ -84,16 +107,51 @@ dialog::backdrop {
   z-index: 1;
   background-color: #d7eef7;
 }
+.dark .leaflet-container {
+  background-color: #141c21;
+}
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(190deg) brightness(0.86) contrast(0.96) saturate(0.65);
+}
 .leaflet-popup-content-wrapper {
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(28, 25, 23, 0.14);
 }
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background-color: #161b18;
+  color: #f3f4f2;
+  border: 1px solid #2a332e;
+}
+.dark .leaflet-popup-close-button {
+  color: #a3aca6 !important;
+}
+.dark .leaflet-control-zoom a {
+  background-color: #161b18;
+  color: #f3f4f2;
+  border-color: #2a332e;
+}
+.dark .leaflet-control-zoom a:hover {
+  background-color: #1f2622;
+}
+.dark .leaflet-control-attribution {
+  background-color: rgba(14, 17, 16, 0.8);
+  color: #a3aca6;
+}
+.dark .leaflet-control-attribution a {
+  color: #6ee7b7;
+}
 .leaflet-popup-content {
   margin: 12px 14px;
 }
-.leaflet-state-hub-icon {
+.leaflet-state-hub-icon,
+.leaflet-flag-icon {
   background: transparent;
   border: 0;
+}
+.leaflet-flag-icon svg {
+  display: block;
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.35));
 }
 
 /* Neymar celebration animated SVG */
@@ -109,6 +167,16 @@ dialog::backdrop {
   .neymar-celebracion {
     width: 124px;
     height: 150px;
+  }
+}
+.neymar-celebracion.hero-mascot-compact {
+  width: 96px;
+  height: 118px;
+}
+@media (min-width: 640px) {
+  .neymar-celebracion.hero-mascot-compact {
+    width: 114px;
+    height: 138px;
   }
 }
 .neymar-weather {

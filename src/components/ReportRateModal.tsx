@@ -63,7 +63,7 @@ export function ReportRateModal({
         if (e.target === dialogRef.current) onClose();
       }}
       aria-labelledby="report-modal-title"
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-[#E7E5E4] bg-[#FAF9F6] p-0 text-[#1C1917] shadow-2xl"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6] dark:bg-[#161B18] p-0 text-[#1C1917] dark:text-[#F3F4F2] shadow-2xl"
     >
       <div className="p-6">
         <div className="flex items-start justify-between gap-3">
@@ -71,7 +71,7 @@ export function ReportRateModal({
             <h2 id="report-modal-title" className="font-display text-lg font-extrabold">
               Reportar otra cotización
             </h2>
-            <p className="mt-0.5 text-xs text-[#57534E]">
+            <p className="mt-0.5 text-xs text-[#57534E] dark:text-[#A3ACA6]">
               Contanos qué valor viste hoy en {countryConfig.name}.
             </p>
           </div>
@@ -79,19 +79,19 @@ export function ReportRateModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar reporte de cotización"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#57534E] hover:bg-[#E7E5E4]/60 hover:text-[#1C1917]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#57534E] dark:text-[#A3ACA6] hover:bg-[#E7E5E4]/60 dark:hover:bg-[#242D28] hover:text-[#1C1917] dark:hover:text-[#F3F4F2]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         {submitted ? (
-          <div className="mt-6 rounded-2xl bg-[#E8F3EE] p-5 text-center border border-[#006B3F]/20">
-            <CheckCircle2 className="mx-auto h-8 w-8 text-[#006B3F]" aria-hidden="true" />
-            <h3 className="mt-2 font-display text-base font-bold text-[#006B3F]">
+          <div className="mt-6 rounded-2xl bg-[#E8F3EE] dark:bg-[#143024] p-5 text-center border border-[#006B3F]/20 dark:border-[#34D399]/30">
+            <CheckCircle2 className="mx-auto h-8 w-8 text-[#006B3F] dark:text-[#34D399]" aria-hidden="true" />
+            <h3 className="mt-2 font-display text-base font-bold text-[#006B3F] dark:text-[#6EE7B7]">
               ¡Gracias por avisar!
             </h3>
-            <p className="mt-1 text-xs sm:text-sm text-[#1C1917]">
+            <p className="mt-1 text-xs sm:text-sm text-[#1C1917] dark:text-[#F3F4F2]">
               Registramos tu reporte para <strong>{wallet}</strong> ({countryConfig.symbol} {reportedRate} por R$ 1).
             </p>
             <button
@@ -105,14 +105,14 @@ export function ReportRateModal({
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
             <div>
-              <label htmlFor="report-wallet" className="block text-xs font-semibold text-[#44403C] mb-1">
+              <label htmlFor="report-wallet" className="block text-xs font-semibold text-[#44403C] dark:text-[#CBD3CE] mb-1">
                 Billetera o tarjeta
               </label>
               <select
                 id="report-wallet"
                 value={wallet}
                 onChange={(e) => setWallet(e.target.value)}
-                className="h-11 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 text-sm font-medium text-[#1C1917] focus:border-[#006B3F] focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
+                className="h-11 w-full rounded-xl border border-[#D6D3D1] dark:border-[#2A332E] bg-white dark:bg-[#1F2622] px-3 text-sm font-medium text-[#1C1917] dark:text-[#F3F4F2] focus:border-[#006B3F] dark:focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
               >
                 {walletNames.map((w) => (
                   <option key={w} value={w}>
@@ -123,7 +123,7 @@ export function ReportRateModal({
             </div>
 
             <div>
-              <label htmlFor="report-rate" className="block text-xs font-semibold text-[#44403C] mb-1">
+              <label htmlFor="report-rate" className="block text-xs font-semibold text-[#44403C] dark:text-[#CBD3CE] mb-1">
                 Valor de 1 R$ en {countryConfig.currency}
               </label>
               <input
@@ -136,17 +136,17 @@ export function ReportRateModal({
                   setReportedRate(e.target.value.replace(/[^0-9.,]/g, ''));
                   if (error) setError('');
                 }}
-                className="h-11 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 text-sm font-bold font-tabular text-[#1C1917] focus:border-[#006B3F] focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
+                className="h-11 w-full rounded-xl border border-[#D6D3D1] dark:border-[#2A332E] bg-white dark:bg-[#1F2622] px-3 text-sm font-bold font-tabular text-[#1C1917] dark:text-[#F3F4F2] placeholder:text-[#A8A29E] dark:placeholder:text-[#5E6862] focus:border-[#006B3F] dark:focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
               />
               {error && (
-                <p className="mt-1 text-xs font-medium text-[#B91C1C]" role="alert">
+                <p className="mt-1 text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" role="alert">
                   {error}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="report-note" className="block text-xs font-semibold text-[#44403C] mb-1">
+              <label htmlFor="report-note" className="block text-xs font-semibold text-[#44403C] dark:text-[#CBD3CE] mb-1">
                 Detalle opcional (ciudad o horario)
               </label>
               <input
@@ -155,7 +155,7 @@ export function ReportRateModal({
                 placeholder="Ej: Florianópolis, recién en un súper"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                className="h-11 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 text-sm text-[#1C1917] focus:border-[#006B3F] focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
+                className="h-11 w-full rounded-xl border border-[#D6D3D1] dark:border-[#2A332E] bg-white dark:bg-[#1F2622] px-3 text-sm text-[#1C1917] dark:text-[#F3F4F2] placeholder:text-[#A8A29E] dark:placeholder:text-[#5E6862] focus:border-[#006B3F] dark:focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
               />
             </div>
 
@@ -163,7 +163,7 @@ export function ReportRateModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 min-h-[44px] rounded-2xl border border-[#E7E5E4] bg-white text-sm font-semibold text-[#57534E] hover:text-[#1C1917]"
+                className="flex-1 min-h-[44px] rounded-2xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#1F2622] text-sm font-semibold text-[#57534E] dark:text-[#A3ACA6] hover:text-[#1C1917] dark:hover:text-[#F3F4F2]"
               >
                 Cancelar
               </button>

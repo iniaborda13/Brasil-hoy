@@ -27,6 +27,7 @@ import {
   getUvCategory,
   getWeatherMoodMeta,
 } from '../utils/weatherTips';
+import { formatTemperature, type TemperatureUnit } from '../utils/settings';
 import { searchCities } from '../services/travelApi';
 import { NeymarCelebracion } from './NeymarCelebracion';
 import { MessiCelebracion } from './MessiCelebracion';
@@ -39,6 +40,7 @@ interface WeatherViewProps {
   error: string;
   character: MascotCharacter;
   onCharacterChange: (next: MascotCharacter) => void;
+  temperatureUnit: TemperatureUnit;
   onSelectLocation: (lat: number, lng: number, name?: string, region?: string) => void;
   onOpenPlayas?: () => void;
 }
@@ -71,29 +73,29 @@ function TipIcon({ icon }: { icon: TravelTip['icon'] }) {
 function getTipClasses(severity: TravelTip['severity']) {
   if (severity === 'alert') {
     return {
-      card: 'border-[#FECACA] bg-[#FEF2F2]',
+      card: 'border-[#FECACA] dark:border-[#F87171]/35 bg-[#FEF2F2] dark:bg-[#2A1516]',
       iconWrap: 'bg-[#DC2626] text-white',
-      title: 'text-[#991B1B]',
+      title: 'text-[#991B1B] dark:text-[#FCA5A5]',
     };
   }
   if (severity === 'caution') {
     return {
-      card: 'border-[#FDE68A] bg-[#FEF3C7]/65',
+      card: 'border-[#FDE68A] dark:border-[#F59E0B]/30 bg-[#FEF3C7]/65 dark:bg-[#2A2210]',
       iconWrap: 'bg-[#D97706] text-white',
-      title: 'text-[#92400E]',
+      title: 'text-[#92400E] dark:text-[#FCD34D]',
     };
   }
   if (severity === 'good') {
     return {
-      card: 'border-[#BBF7D0] bg-[#E8F3EE]/70',
+      card: 'border-[#BBF7D0] dark:border-[#34D399]/30 bg-[#E8F3EE]/70 dark:bg-[#11251B]',
       iconWrap: 'bg-[#006B3F] text-white',
-      title: 'text-[#004D2D]',
+      title: 'text-[#004D2D] dark:text-[#6EE7B7]',
     };
   }
   return {
-    card: 'border-[#E7E5E4] bg-white',
-    iconWrap: 'bg-[#1C1917] text-white',
-    title: 'text-[#1C1917]',
+    card: 'border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#1F2622]',
+    iconWrap: 'bg-[#1C1917] dark:bg-[#2A332E] text-white',
+    title: 'text-[#1C1917] dark:text-[#F3F4F2]',
   };
 }
 
@@ -103,6 +105,7 @@ export function WeatherView({
   error,
   character,
   onCharacterChange,
+  temperatureUnit,
   onSelectLocation,
   onOpenPlayas,
 }: WeatherViewProps) {
@@ -148,7 +151,7 @@ export function WeatherView({
     }
   };
 
-  const tips = weather ? buildTravelTips(weather) : [];
+  const tips = weather ? buildTravelTips(weather, temperatureUnit) : [];
   const uvMeta = weather ? getUvCategory(weather.current.uvIndex) : null;
   const condition = weather ? describeWeatherCode(weather.current.weatherCode, weather.current.isDay) : null;
   const moodMeta = weather
@@ -161,10 +164,10 @@ export function WeatherView({
       {/* Header + GPS CTA */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs sm:text-sm font-semibold text-[#006B3F]">
+          <p className="text-xs sm:text-sm font-semibold text-[#006B3F] dark:text-[#34D399]">
             Pronóstico y cuidados para salir
           </p>
-          <h1 className="mt-0.5 font-display text-2xl sm:text-[1.85rem] font-extrabold tracking-tight text-[#1C1917] [text-wrap:balance]">
+          <h1 className="mt-0.5 font-display text-2xl sm:text-[1.85rem] font-extrabold tracking-tight text-[#1C1917] dark:text-[#F3F4F2] [text-wrap:balance]">
             Clima en tu destino y qué llevar hoy
           </h1>
         </div>
@@ -173,7 +176,7 @@ export function WeatherView({
           type="button"
           onClick={handleUseMyLocation}
           disabled={geoLoading}
-          className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-2xl bg-[#006B3F] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#005230] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] disabled:opacity-60 whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-2xl bg-[#006B3F] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#005230] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399] disabled:opacity-60 whitespace-nowrap shrink-0"
         >
           {geoLoading ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -185,11 +188,11 @@ export function WeatherView({
       </div>
 
       {/* City Search + Quick Brazil Destinations */}
-      <div className="rounded-3xl border border-[#E7E5E4] bg-white p-4 sm:p-5 space-y-3">
+      <div className="rounded-3xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#161B18] p-4 sm:p-5 space-y-3">
         <form onSubmit={handleSearchSubmit} className="flex gap-2">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C] dark:text-[#8B9690]"
               aria-hidden="true"
             />
             <input
@@ -201,20 +204,20 @@ export function WeatherView({
               }}
               placeholder="Buscá tu ciudad (ej. Búzios, Bombinhas, Florianópolis)…"
               aria-label="Buscar ciudad para ver el clima"
-              className="h-11 w-full rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] pl-10 pr-4 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#006B3F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
+              className="h-11 w-full rounded-2xl border border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6] dark:bg-[#0E1110] pl-10 pr-4 text-sm text-[#1C1917] dark:text-[#F3F4F2] placeholder:text-[#78716C] dark:placeholder:text-[#6B756F] focus:border-[#006B3F] dark:focus:border-[#34D399] focus:bg-white dark:focus:bg-[#121714] focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
             />
           </div>
           <button
             type="submit"
             disabled={searching}
-            className="min-h-[44px] rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] px-4 text-sm font-semibold text-[#1C1917] hover:border-[#006B3F]/45 hover:text-[#006B3F] whitespace-nowrap"
+            className="min-h-[44px] rounded-2xl border border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6] dark:bg-[#1F2622] px-4 text-sm font-semibold text-[#1C1917] dark:text-[#F3F4F2] hover:border-[#006B3F]/45 dark:hover:border-[#34D399]/45 hover:text-[#006B3F] dark:hover:text-[#34D399] whitespace-nowrap"
           >
             {searching ? '…' : 'Buscar'}
           </button>
         </form>
 
         {geoMsg && (
-          <p className="text-xs font-medium text-[#92400E]" role="status">
+          <p className="text-xs font-medium text-[#92400E] dark:text-[#FCD34D]" role="status">
             {geoMsg}
           </p>
         )}
@@ -231,7 +234,7 @@ export function WeatherView({
                   setSearchResults([]);
                   setSearchText('');
                 }}
-                className="min-h-[36px] rounded-xl border border-[#006B3F]/40 bg-[#E8F3EE] px-3 py-1 text-xs font-semibold text-[#006B3F] hover:bg-[#006B3F] hover:text-white transition-colors"
+                className="min-h-[36px] rounded-xl border border-[#006B3F]/40 dark:border-[#34D399]/40 bg-[#E8F3EE] dark:bg-[#143024] px-3 py-1 text-xs font-semibold text-[#006B3F] dark:text-[#6EE7B7] hover:bg-[#006B3F] hover:text-white transition-colors"
               >
                 {res.name}
                 {res.admin1 ? `, ${res.admin1}` : ''}
@@ -251,7 +254,7 @@ export function WeatherView({
                 className={`min-h-[32px] rounded-xl px-2 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
                   isSelected
                     ? 'bg-[#006B3F] text-white'
-                    : 'border border-[#E7E5E4] bg-[#FAF9F6] text-[#57534E] hover:border-[#006B3F]/45 hover:text-[#1C1917]'
+                    : 'border border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6] dark:bg-[#1F2622] text-[#57534E] dark:text-[#A3ACA6] hover:border-[#006B3F]/45 dark:hover:border-[#34D399]/45 hover:text-[#1C1917] dark:hover:text-[#F3F4F2]'
                 }`}
               >
                 {city.name}
@@ -262,14 +265,14 @@ export function WeatherView({
       </div>
 
       {loading && !weather && (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-[#E7E5E4] bg-white px-6 py-14 text-center">
-          <Loader2 className="h-7 w-7 animate-spin text-[#006B3F]" aria-hidden="true" />
-          <p className="mt-3 text-sm font-semibold text-[#1C1917]">Cargando pronóstico actual…</p>
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#161B18] px-6 py-14 text-center">
+          <Loader2 className="h-7 w-7 animate-spin text-[#006B3F] dark:text-[#34D399]" aria-hidden="true" />
+          <p className="mt-3 text-sm font-semibold text-[#1C1917] dark:text-[#F3F4F2]">Cargando pronóstico actual…</p>
         </div>
       )}
 
       {!loading && error && !weather && (
-        <div className="rounded-3xl border border-[#FECACA] bg-[#FEF2F2] p-6 text-center text-sm font-semibold text-[#991B1B]">
+        <div className="rounded-3xl border border-[#FECACA] dark:border-[#7F1D1D]/60 bg-[#FEF2F2] dark:bg-[#2A1516] p-6 text-center text-sm font-semibold text-[#991B1B] dark:text-[#FCA5A5]">
           {error}
         </div>
       )}
@@ -303,10 +306,10 @@ export function WeatherView({
                 <div className="flex items-end justify-between gap-2">
                   <div className="min-w-0">
                     <p className="font-display text-5xl font-extrabold font-tabular leading-none">
-                      {Math.round(weather.current.temperature)}°
+                      {formatTemperature(weather.current.temperature, temperatureUnit)}
                     </p>
                     <p className="mt-1.5 text-xs text-white/85 font-tabular">
-                      Sensación térmica {Math.round(weather.current.feelsLike)}°C
+                      Sensación térmica {formatTemperature(weather.current.feelsLike, temperatureUnit)}{temperatureUnit}
                     </p>
                     {moodMeta && (
                       <p className="mt-2 inline-block text-xs font-semibold text-[#FDE68A]">
@@ -339,8 +342,8 @@ export function WeatherView({
                 {todayDaily && (
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-white/85 font-tabular">
                     <p>
-                      Máx <strong>{Math.round(todayDaily.tempMax)}°</strong> · Mín{' '}
-                      <strong>{Math.round(todayDaily.tempMin)}°</strong>
+                      Máx <strong>{formatTemperature(todayDaily.tempMax, temperatureUnit)}</strong> · Mín{' '}
+                      <strong>{formatTemperature(todayDaily.tempMin, temperatureUnit)}</strong>
                     </p>
                     <p className="inline-flex items-center gap-1">
                       <Sunrise className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />
@@ -380,13 +383,13 @@ export function WeatherView({
             {/* Smart Recommendations Card */}
             <section
               aria-labelledby="tips-heading"
-              className="lg:col-span-7 rounded-3xl border border-[#E7E5E4] bg-white p-5 sm:p-6 flex flex-col justify-between gap-4"
+              className="lg:col-span-7 rounded-3xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#161B18] p-5 sm:p-6 flex flex-col justify-between gap-4"
             >
               <div>
-                <h2 id="tips-heading" className="font-display text-lg font-bold text-[#1C1917]">
+                <h2 id="tips-heading" className="font-display text-lg font-bold text-[#1C1917] dark:text-[#F3F4F2]">
                   Recomendaciones para salir ahora
                 </h2>
-                <p className="mt-0.5 text-xs text-[#57534E]">
+                <p className="mt-0.5 text-xs text-[#57534E] dark:text-[#A3ACA6]">
                   Sugerencias automáticas según radiación UV, temperatura nocturna, viento y lluvia.
                 </p>
 
@@ -407,7 +410,7 @@ export function WeatherView({
                           <p className={`font-display text-sm font-bold leading-tight ${styles.title}`}>
                             {tip.title}
                           </p>
-                          <p className="mt-1 text-xs sm:text-sm leading-snug text-[#44403C]">
+                          <p className="mt-1 text-xs sm:text-sm leading-snug text-[#44403C] dark:text-[#CBD3CE]">
                             {tip.detail}
                           </p>
                         </div>
@@ -421,22 +424,22 @@ export function WeatherView({
                 <button
                   type="button"
                   onClick={onOpenPlayas}
-                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] px-4 py-3 text-left transition-colors hover:border-[#006B3F]/45 hover:bg-[#E8F3EE]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F]"
+                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6] dark:bg-[#1F2622] px-4 py-3 text-left transition-colors hover:border-[#006B3F]/45 dark:hover:border-[#34D399]/45 hover:bg-[#E8F3EE]/50 dark:hover:bg-[#143024] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399]"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#006B3F]/10 text-[#006B3F]">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#006B3F]/10 dark:bg-[#143024] text-[#006B3F] dark:text-[#34D399]">
                       <Waves className="h-4.5 w-4.5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-bold text-[#1C1917]">
+                      <p className="text-xs sm:text-sm font-bold text-[#1C1917] dark:text-[#F3F4F2]">
                         ¿Vas a la playa hoy?
                       </p>
-                      <p className="text-[11px] sm:text-xs text-[#57534E]">
+                      <p className="text-[11px] sm:text-xs text-[#57534E] dark:text-[#A3ACA6]">
                         Revisá en el mapa qué playas tienen bandera roja antes de meterte al mar.
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-[#006B3F] whitespace-nowrap shrink-0">
+                  <span className="text-xs font-bold text-[#006B3F] dark:text-[#34D399] whitespace-nowrap shrink-0">
                     Ver Playas →
                   </span>
                 </button>
@@ -445,25 +448,25 @@ export function WeatherView({
           </div>
 
           {/* Hourly Forecast Strip */}
-          <section className="rounded-3xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
-            <h2 className="font-display text-base sm:text-lg font-bold text-[#1C1917]">
+          <section className="rounded-3xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#161B18] p-5 sm:p-6">
+            <h2 className="font-display text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F3F4F2]">
               Próximas horas
             </h2>
             <div className="mt-3 flex gap-2.5 overflow-x-auto pb-2">
               {weather.hourly.slice(0, 12).map((item) => (
                 <div
                   key={item.time}
-                  className="min-w-[78px] shrink-0 rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] px-2.5 py-3 text-center font-tabular"
+                  className="min-w-[78px] shrink-0 rounded-2xl border border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6] dark:bg-[#1F2622] px-2.5 py-3 text-center font-tabular"
                 >
-                  <p className="text-[11px] font-semibold text-[#57534E]">{item.hourLabel}</p>
+                  <p className="text-[11px] font-semibold text-[#57534E] dark:text-[#A3ACA6]">{item.hourLabel}</p>
                   <WeatherGlyph
                     code={item.weatherCode}
-                    className="mx-auto my-2 h-5 w-5 text-[#006B3F]"
+                    className="mx-auto my-2 h-5 w-5 text-[#006B3F] dark:text-[#34D399]"
                   />
-                  <p className="font-display text-sm font-extrabold text-[#1C1917]">
-                    {Math.round(item.temperature)}°
+                  <p className="font-display text-sm font-extrabold text-[#1C1917] dark:text-[#F3F4F2]">
+                    {formatTemperature(item.temperature, temperatureUnit)}
                   </p>
-                  <p className="mt-0.5 text-[10px] font-medium text-[#0284C7]">
+                  <p className="mt-0.5 text-[10px] font-medium text-[#0284C7] dark:text-[#38BDF8]">
                     {Math.round(item.precipitationProbability)}% ll.
                   </p>
                   <p className={`text-[10px] font-semibold ${getUvCategory(item.uvIndex).colorClass}`}>
@@ -475,13 +478,13 @@ export function WeatherView({
           </section>
 
           {/* 5-day Forecast */}
-          <section className="rounded-3xl border border-[#E7E5E4] bg-white overflow-hidden">
-            <div className="border-b border-[#E7E5E4] px-5 py-4 sm:px-6">
-              <h2 className="font-display text-base sm:text-lg font-bold text-[#1C1917]">
+          <section className="rounded-3xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#161B18] overflow-hidden">
+            <div className="border-b border-[#E7E5E4] dark:border-[#2A332E] px-5 py-4 sm:px-6">
+              <h2 className="font-display text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F3F4F2]">
                 Próximos días
               </h2>
             </div>
-            <ul className="divide-y divide-[#E7E5E4]">
+            <ul className="divide-y divide-[#E7E5E4] dark:divide-[#2A332E]">
               {weather.daily.map((d) => {
                 const dayUv = getUvCategory(d.uvIndexMax);
                 return (
@@ -490,26 +493,28 @@ export function WeatherView({
                     className="flex items-center justify-between gap-3 px-5 py-3 sm:px-6 font-tabular"
                   >
                     <div className="flex items-center gap-3 min-w-[110px]">
-                      <WeatherGlyph code={d.weatherCode} className="h-5 w-5 text-[#006B3F]" />
-                      <span className="text-sm font-semibold text-[#1C1917] capitalize">
+                      <WeatherGlyph code={d.weatherCode} className="h-5 w-5 text-[#006B3F] dark:text-[#34D399]" />
+                      <span className="text-sm font-semibold text-[#1C1917] dark:text-[#F3F4F2] capitalize">
                         {d.dayLabel}
                       </span>
                     </div>
-                    <span className="text-xs font-medium text-[#0284C7]">
+                    <span className="text-xs font-medium text-[#0284C7] dark:text-[#38BDF8]">
                       {Math.round(d.precipitationProbabilityMax)}% lluvia
                     </span>
                     <span className={`hidden sm:inline text-xs font-semibold ${dayUv.colorClass}`}>
                       UV máx {Math.round(d.uvIndexMax)}
                     </span>
-                    <span className="text-sm font-bold text-[#1C1917]">
-                      {Math.round(d.tempMax)}°{' '}
-                      <span className="font-normal text-[#78716C]">{Math.round(d.tempMin)}°</span>
+                    <span className="text-sm font-bold text-[#1C1917] dark:text-[#F3F4F2]">
+                      {formatTemperature(d.tempMax, temperatureUnit)}{' '}
+                      <span className="font-normal text-[#78716C] dark:text-[#8B9690]">
+                        {formatTemperature(d.tempMin, temperatureUnit)}
+                      </span>
                     </span>
                   </li>
                 );
               })}
             </ul>
-            <div className="border-t border-[#E7E5E4] bg-[#FAF9F6]/60 px-5 py-2.5 text-[11px] text-[#57534E]">
+            <div className="border-t border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6]/60 dark:bg-[#121614] px-5 py-2.5 text-[11px] text-[#57534E] dark:text-[#A3ACA6]">
               Datos meteorológicos en vivo de Open-Meteo. Recordá activar tu ubicación para ver el pronóstico exacto donde estés.
             </div>
           </section>

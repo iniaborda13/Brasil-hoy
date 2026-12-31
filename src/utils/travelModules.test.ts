@@ -8,7 +8,10 @@ import {
   parseInemaBaMarkers,
   parsePraiaLimpaStateHtml,
 } from './beachParser';
+import { resolveBrazilCityCoords } from './brazilCityCoords';
+import { resolveBrazilCityCoords } from './brazilCityCoords';
 import {
+  POPULAR_BRAZIL_CITIES,
   buildTravelTips,
   describeWeatherCode,
   getUvCategory,
@@ -38,6 +41,7 @@ test('parseImaScHtml extracts points and formats latest collection date', () => 
   assert.equal(result.points[0].status, 'propria');
   assert.equal(result.points[1].status, 'impropria');
   assert.equal(result.points[0].lat, -27.436);
+  assert.equal(result.points[0].coordPrecision, 'exact');
 });
 
 test('parseInemaBaMarkers maps categoria 1 to impropria, 2 to propria, and keeps unique IDs', () => {
@@ -61,6 +65,7 @@ test('parsePraiaLimpaStateHtml groups beaches by city with accurate counts', () 
     <div class="beach"><div class="status impropria">Imprópria</div><div class="name"><a href="/p2">Botafogo</a></div><div class="location">Frente à rua X</div></div>
     <h2><a href="/rj/buzios">Búzios</a></h2>
     <div class="beach"><div class="status propria">Própria</div><div class="name"><a href="/p3">Geribá</a></div><div class="location">Meio da praia</div></div>
+    <div class="beach"><div class="status impropria">Imprópria</div><div class="name"><a href="/p4">Praça dos Orixás</a> <span class="area">(Lago)</span></div><div class="location">Ponto 04</div></div>
   `;
   const result = parsePraiaLimpaStateHtml(html, {
     uf: 'RJ',
@@ -73,6 +78,23 @@ test('parsePraiaLimpaStateHtml groups beaches by city with accurate counts', () 
   assert.equal(result.cities[0].proprias, 1);
   assert.equal(result.cities[0].improprias, 1);
   assert.equal(result.cities[1].name, 'Búzios');
+  assert.equal(result.cities[1].improprias, 1);
+  assert.match(result.cities[1].beaches[1].locationRef, /\(Lago\).*Ponto 04/);
+  assert.ok(typeof result.cities[0].lat === 'number' && typeof result.cities[0].lng === 'number');
+  assert.ok(typeof result.cities[1].lat === 'number' && typeof result.cities[1].lng === 'number');
+  assert.equal(result.cities[0].beaches[0].coordPrecision, 'city');
+});
+
+test('resolveBrazilCityCoords resolves coastal cities, aliases, and returns null for unknown', () => {
+  const rio = resolveBrazilCityCoords('RJ', 'Rio de Janeiro');
+  assert.ok(rio && rio[0] < -22 && rio[0] > -24);
+  const aliased = resolveBrazilCityCoords('PE', 'Cabo de Sto Agostinho');
+  assert.ok(aliased && aliased[0] < -8 && aliased[0] > -9);
+  const aj = resolveBrazilCityCoords('SE', "Itaporanga D'Ajuda");
+  assert.ok(aj && aj[0] < -10 && aj[0] > -12);
+  const sl = resolveBrazilCityCoords('MA', 'São Luís');
+  assert.ok(sl && sl[0] < -2 && sl[0] > -3);
+  assert.equal(resolveBrazilCityCoords('XX', 'Ciudad Inventada'), null);
 });
 
 test('filterBeachesByStatusAndQuery handles accents and status filter', () => {
@@ -134,6 +156,10 @@ test('buildTravelTips alerts on storm, heat, wind, and falls back to pleasant da
   assert.ok(stormTips.some((t) => t.id === 'heat-water'));
   assert.ok(stormTips.some((t) => t.id === 'wind-strong'));
 
+  const stormTipsF = buildTravelTips(makeWeather({ weatherCode: 95, feelsLike: 33, windSpeed: 35 }), 'F');
+  const heatTipF = stormTipsF.find((t) => t.id === 'heat-water');
+  assert.ok(heatTipF && heatTipF.title.includes('91°F'), `Expected °F in heat tip, got: ${heatTipF?.title}`);
+
   const calmTips = buildTravelTips(makeWeather({ uvIndex: 1, temperature: 25, feelsLike: 25, windSpeed: 10 }, 22));
   assert.equal(calmTips.length, 1);
   assert.equal(calmTips[0].id, 'great-weather');
@@ -178,3 +204,24 @@ test('getWeatherMoodMeta maps WMO codes and day/night to distinct moods', () => 
   assert.match(getWeatherMoodMeta(0, true, 'neymar').ariaLabel, /Neymar/);
 });
 
+test('POPULAR_BRAZIL_CITIES includes requested SC and RS beach destinations with valid coordinates', () => {
+  const names = POPULAR_BRAZIL_CITIES.map((c) => c.name);
+  assert.equal(new Set(names).size, names.length, 'Preset city names should be unique');
+
+  const expected = [
+    { name: 'Garopaba', state: 'SC' },
+    { name: 'Siriú', state: 'SC' },
+    { name: 'Ferrugem', state: 'SC' },
+    { name: 'Praia do Rosa', state: 'SC' },
+    { name: 'Torres', state: 'RS' },
+    { name: 'Tramandaí', state: 'RS' },
+  ];
+
+  for (const item of expected) {
+    const found = POPULAR_BRAZIL_CITIES.find((c) => c.name === item.name);
+    assert.ok(found, `Missing preset destination: ${item.name}`);
+    assert.equal(found.state, item.state);
+    assert.ok(found.lat < -27 && found.lat > -31, `Unexpected latitude for ${item.name}: ${found.lat}`);
+    assert.ok(found.lng < -48 && found.lng > -51, `Unexpected longitude for ${item.name}: ${found.lng}`);
+  }
+});

@@ -17,6 +17,7 @@ export interface BeachPoint {
   updatedAt: string;
   agency: string;
   officialUrl: string;
+  coordPrecision?: 'exact' | 'city';
 }
 
 export interface BeachCitySummary {
@@ -25,6 +26,8 @@ export interface BeachCitySummary {
   proprias: number;
   improprias: number;
   indisponiveis: number;
+  lat?: number | null;
+  lng?: number | null;
   beaches: BeachPoint[];
 }
 

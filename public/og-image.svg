@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#006B3F"/>
+      <stop offset="65%" stop-color="#005230"/>
+      <stop offset="100%" stop-color="#003D24"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.86" cy="0.18" r="0.45">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#sun)"/>
+
+  <!-- Subtle Copacabana wave lines -->
+  <g fill="none" stroke="#FAF9F6" stroke-opacity="0.08" stroke-width="10" stroke-linecap="round">
+    <path d="M-40 490 Q 80 430, 200 490 T 440 490 T 680 490 T 920 490 T 1160 490 T 1280 490"/>
+    <path d="M-40 550 Q 80 490, 200 550 T 440 550 T 680 550 T 920 550 T 1160 550 T 1280 550"/>
+    <path d="M-40 610 Q 80 550, 200 610 T 440 610 T 680 610 T 920 610 T 1160 610 T 1280 610"/>
+    <path d="M-40 65 Q 80 15, 200 65 T 440 65 T 680 65 T 920 65 T 1160 65 T 1280 65"/>
+  </g>
+
+  <!-- Brand emblem on the right -->
+  <g transform="translate(830, 145)">
+    <rect width="290" height="290" rx="64" fill="#004D2D" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="4"/>
+    <path d="M145 42 L248 145 L145 248 L42 145 Z" fill="#006B3F" stroke="#FBBF24" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M74 158 Q 109 124, 145 158 T 216 158" fill="none" stroke="#FAF9F6" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="145" cy="112" r="20" fill="#FBBF24"/>
+    <path d="M149 97 L137 115 L146 115 L142 128 L154 110 L145 110 Z" fill="#004D2D"/>
+  </g>
+
+  <!-- Left editorial copy -->
+  <text x="84" y="158" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#FDE68A" letter-spacing="2">BRASIL HOY · TU VIAJE INTELIGENTE</text>
+
+  <text x="84" y="256" font-family="DejaVu Sans, Arial, sans-serif" font-size="86" font-weight="800" fill="#FAF9F6">Brasil Hoy<tspan fill="#FBBF24">.</tspan></text>
+
+  <text x="84" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">Cotización Real Pix vs Tarjeta</text>
+  <text x="84" y="378" font-family="DejaVu Sans, Arial, sans-serif" font-size="32" font-weight="600" fill="#D1FAE5">Playas habilitadas y clima en vivo</text>
+
+  <!-- 3 clean feature chips -->
+  <g transform="translate(84, 434)" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700">
+    <rect x="0" y="0" width="215" height="54" rx="16" fill="#FAF9F6" fill-opacity="0.16" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="2"/>
+    <text x="107" y="35" text-anchor="middle" fill="#FDE68A">Pix vs Tarjeta</text>
+
+    <rect x="235" y="0" width="250" height="54" rx="16" fill="#FAF9F6" fill-opacity="0.16" stroke="#FAF9F6" stroke-opacity="0.4" stroke-width="2"/>
+    <text x="360" y="35" text-anchor="middle" fill="#FFFFFF">Playas Oficiales</text>
+
+    <rect x="505" y="0" width="180" height="54" rx="16" fill="#FAF9F6" fill-opacity="0.16" stroke="#FAF9F6" stroke-opacity="0.4" stroke-width="2"/>
+    <text x="595" y="35" text-anchor="middle" fill="#FFFFFF">Clima Hoy</text>
+  </g>
+
+  <text x="84" y="556" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="600" fill="#FDE68A">brasil-hoy.vercel.app</text>
+</svg>

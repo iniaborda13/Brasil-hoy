@@ -107,6 +107,30 @@ const PRAIALIMPA_STATES: StateFeedDef[] = [
     officialUrl: 'https://www.semace.ce.gov.br/',
     hubQuery: 'Fortaleza',
   },
+  {
+    uf: 'SE',
+    name: 'Sergipe',
+    slug: 'sergipe',
+    agency: 'ADEMA-SE',
+    officialUrl: 'https://www.adema.se.gov.br/',
+    hubQuery: 'Aracaju',
+  },
+  {
+    uf: 'MA',
+    name: 'Maranhão',
+    slug: 'maranhao',
+    agency: 'SEMA-MA',
+    officialUrl: 'https://www.sema.ma.gov.br/',
+    hubQuery: 'Sao Luis',
+  },
+  {
+    uf: 'DF',
+    name: 'Distrito Federal (Lago Paranoá)',
+    slug: 'distrito-federal',
+    agency: 'IBRAM-DF',
+    officialUrl: 'https://www.ibram.df.gov.br/',
+    hubQuery: 'Brasilia',
+  },
 ];
 
 let beachCache: { data: BeachesResponse; expiresAt: number } | null = null;
@@ -265,6 +289,7 @@ async function fetchAllBeaches(): Promise<BeachesResponse> {
       const { cities, updatedAt } = res.value.parsed;
       const allPts = cities.flatMap((c) => c.beaches);
       const counts = countStatuses(allPts);
+      const firstCityWithCoords = cities.find((c) => typeof c.lat === 'number' && typeof c.lng === 'number');
       states.push({
         uf: def.uf,
         name: def.name,
@@ -272,8 +297,8 @@ async function fetchAllBeaches(): Promise<BeachesResponse> {
         agency: def.agency,
         officialUrl: def.officialUrl,
         hasExactGps: false,
-        hubLat: res.value.coords?.lat ?? null,
-        hubLng: res.value.coords?.lng ?? null,
+        hubLat: res.value.coords?.lat ?? firstCityWithCoords?.lat ?? null,
+        hubLng: res.value.coords?.lng ?? firstCityWithCoords?.lng ?? null,
         updatedAt,
         total: allPts.length,
         ...counts,
@@ -285,7 +310,7 @@ async function fetchAllBeaches(): Promise<BeachesResponse> {
   }
 
   // Sort states prioritizing major tourist states first (SC, RJ, SP, BA, PR, RS...)
-  const order = ['SC', 'RJ', 'SP', 'BA', 'PR', 'RS', 'AL', 'PE', 'CE', 'PB', 'ES'];
+  const order = ['SC', 'RJ', 'SP', 'BA', 'PR', 'RS', 'AL', 'PE', 'CE', 'PB', 'ES', 'SE', 'MA', 'DF'];
   states.sort((a, b) => {
     const ai = order.indexOf(a.uf);
     const bi = order.indexOf(b.uf);

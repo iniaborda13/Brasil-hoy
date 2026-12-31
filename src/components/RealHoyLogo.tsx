@@ -39,7 +39,7 @@ export function RealHoyLogo({ className = '' }: RealHoyLogoProps) {
           fill="#005230"
         />
       </svg>
-      <span className="font-display text-[1.35rem] font-extrabold tracking-[-0.03em] text-[#1C1917] leading-none">
+      <span className="font-display text-[1.35rem] font-extrabold tracking-[-0.03em] text-[#1C1917] dark:text-[#F3F4F2] leading-none">
         Brasil Hoy<span className="text-[#F59E0B]">.</span>
       </span>
     </span>

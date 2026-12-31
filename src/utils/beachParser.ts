@@ -1,4 +1,6 @@
 import type { BeachCitySummary, BeachPoint, BeachStatus } from '../types/travel';
+import { resolveBrazilCityCoords } from './brazilCityCoords.ts';
+import { resolveBrazilCityCoords } from './brazilCityCoords.ts';
 
 interface RawImaPoint {
   CODIGO?: string;
@@ -90,6 +92,7 @@ export function parseImaScHtml(html: string): { points: BeachPoint[]; updatedAt:
       updatedAt: formatIsoDateToBR(dateStr),
       agency: 'IMA-SC',
       officialUrl: 'https://balneabilidade.ima.sc.gov.br/',
+      coordPrecision: 'exact',
     });
   }
 
@@ -127,6 +130,7 @@ export function parseInemaBaMarkers(rawMarkers: unknown): BeachPoint[] {
       updatedAt: 'Último boletín INEMA',
       agency: 'INEMA-BA',
       officialUrl: 'https://balneabilidade.inema.ba.gov.br/',
+      coordPrecision: 'exact',
     });
   }
 
@@ -157,7 +161,7 @@ export function parsePraiaLimpaStateHtml(
 
   const cities: BeachCitySummary[] = [];
   const beachRegex =
-    /<div class="beach">\s*<div class="status ([^"]+)">([^<]+)<\/div>\s*<div class="name">\s*<a[^>]*>([^<]+)<\/a>\s*<\/div>\s*<div class="location">([^<]*)<\/div>\s*<\/div>/gi;
+    /<div class="beach">\s*<div class="status ([^"]+)">([^<]+)<\/div>\s*<div class="name">\s*<a[^>]*>([^<]+)<\/a>(?:\s*<span class="area">([^<]*)<\/span>)?\s*<\/div>\s*<div class="location">([^<]*)<\/div>\s*<\/div>/gi;
 
   for (let i = 0; i < headings.length; i++) {
     const start = headings[i].index;
@@ -172,7 +176,9 @@ export function parsePraiaLimpaStateHtml(
       const statusClass = bMatch[1];
       const statusText = decodeHtmlEntities(bMatch[2]);
       const beachName = decodeHtmlEntities(bMatch[3]);
-      const locationRef = decodeHtmlEntities(bMatch[4]);
+      const areaNote = bMatch[4] ? decodeHtmlEntities(bMatch[4]) : '';
+      const rawLocation = decodeHtmlEntities(bMatch[5]);
+      const locationRef = [areaNote, rawLocation].filter(Boolean).join(' · ');
 
       const status =
         statusClass.includes('impropria') || statusText.toLowerCase().includes('impr')
@@ -194,18 +200,24 @@ export function parsePraiaLimpaStateHtml(
         updatedAt,
         agency: meta.agency,
         officialUrl: meta.officialUrl,
+        coordPrecision: 'city',
       });
     }
 
     if (beaches.length === 0) continue;
 
-    cities.push(summarizeCity(cityName, beaches));
+    const coords = resolveBrazilCityCoords(meta.uf, cityName);
+    cities.push(summarizeCity(cityName, beaches, coords));
   }
 
   return { cities, updatedAt };
 }
 
-export function summarizeCity(cityName: string, beaches: BeachPoint[]): BeachCitySummary {
+export function summarizeCity(
+  cityName: string,
+  beaches: BeachPoint[],
+  coords: [number, number] | null = null,
+): BeachCitySummary {
   let proprias = 0;
   let improprias = 0;
   let indisponiveis = 0;
@@ -220,6 +232,8 @@ export function summarizeCity(cityName: string, beaches: BeachPoint[]): BeachCit
     proprias,
     improprias,
     indisponiveis,
+    lat: coords ? coords[0] : null,
+    lng: coords ? coords[1] : null,
     beaches,
   };
 }

@@ -18,6 +18,8 @@ interface RankingListProps {
   comparison: ComparisonResult;
   brlAmount: number;
   isArgentina: boolean;
+  displayMode: RankingDisplayMode;
+  onDisplayModeChange: (mode: RankingDisplayMode) => void;
   onSaveOverride: (optionId: string, rate: number) => void;
   onResetOverride: (optionId: string) => void;
 }
@@ -33,24 +35,24 @@ function getStatusLabel(option: PaymentOption) {
   if (option.status === 'manual') {
     return {
       text: 'Personalizado',
-      className: 'text-[#B45309]',
+      className: 'text-[#B45309] dark:text-[#FBBF24]',
     };
   }
   if (option.status === 'estimated') {
     return {
       text: '~ Estimado',
-      className: 'text-[#78716C]',
+      className: 'text-[#78716C] dark:text-[#8B9690]',
     };
   }
   if (option.status === 'reference') {
     return {
       text: '~ Referencia',
-      className: 'text-[#78716C]',
+      className: 'text-[#78716C] dark:text-[#8B9690]',
     };
   }
   return {
     text: 'En vivo',
-    className: 'text-[#006B3F]',
+    className: 'text-[#006B3F] dark:text-[#34D399]',
   };
 }
 
@@ -58,10 +60,11 @@ export function RankingList({
   comparison,
   brlAmount,
   isArgentina,
+  displayMode,
+  onDisplayModeChange,
   onSaveOverride,
   onResetOverride,
 }: RankingListProps) {
-  const [displayMode, setDisplayMode] = useState<RankingDisplayMode>('unit');
   const [activeFilter, setActiveFilter] = useState<PaymentFilter>('all');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftValue, setDraftValue] = useState('');
@@ -101,14 +104,14 @@ export function RankingList({
   const amountLabel = formatBrl(brlAmount > 0 ? brlAmount : 0);
 
   return (
-    <section aria-labelledby="ranking-heading" className="rounded-3xl border border-[#E7E5E4] bg-white overflow-hidden">
-      <div className="px-5 py-4 sm:px-6 border-b border-[#E7E5E4] space-y-3">
+    <section aria-labelledby="ranking-heading" className="rounded-3xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#161B18] overflow-hidden">
+      <div className="px-5 py-4 sm:px-6 border-b border-[#E7E5E4] dark:border-[#2A332E] space-y-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 id="ranking-heading" className="font-display text-lg sm:text-xl font-bold text-[#1C1917]">
+            <h2 id="ranking-heading" className="font-display text-lg sm:text-xl font-bold text-[#1C1917] dark:text-[#F3F4F2]">
               Cuánto sale 1 real hoy
             </h2>
-            <p className="text-xs sm:text-sm text-[#57534E] mt-0.5">
+            <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A3ACA6] mt-0.5">
               {visibleOptions.length} medios ordenados del más barato al más caro ({comparison.currency})
             </p>
           </div>
@@ -117,28 +120,28 @@ export function RankingList({
           <div
             role="group"
             aria-label="Modo de visualización del ranking"
-            className="inline-flex w-fit items-center rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-1 shrink-0"
+            className="inline-flex w-fit items-center rounded-xl border border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6] dark:bg-[#0E1110] p-1 shrink-0"
           >
             <button
               type="button"
-              onClick={() => setDisplayMode('unit')}
+              onClick={() => onDisplayModeChange('unit')}
               aria-pressed={displayMode === 'unit'}
-              className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] ${
+              className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399] ${
                 displayMode === 'unit'
-                  ? 'bg-white text-[#006B3F] shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
+                  ? 'bg-white dark:bg-[#1F2622] text-[#006B3F] dark:text-[#34D399] shadow-sm'
+                  : 'text-[#57534E] dark:text-[#A3ACA6] hover:text-[#1C1917] dark:hover:text-[#F3F4F2]'
               }`}
             >
               Precio 1 R$
             </button>
             <button
               type="button"
-              onClick={() => setDisplayMode('total')}
+              onClick={() => onDisplayModeChange('total')}
               aria-pressed={displayMode === 'total'}
-              className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold font-tabular transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] ${
+              className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold font-tabular transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399] ${
                 displayMode === 'total'
-                  ? 'bg-white text-[#006B3F] shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
+                  ? 'bg-white dark:bg-[#1F2622] text-[#006B3F] dark:text-[#34D399] shadow-sm'
+                  : 'text-[#57534E] dark:text-[#A3ACA6] hover:text-[#1C1917] dark:hover:text-[#F3F4F2]'
               }`}
             >
               Por {amountLabel}
@@ -160,10 +163,10 @@ export function RankingList({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveFilter(tab.id)}
-                className={`min-h-[36px] rounded-lg px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] ${
+                className={`min-h-[36px] rounded-lg px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399] ${
                   isActive
                     ? 'bg-[#006B3F] text-white'
-                    : 'bg-[#FAF9F6] text-[#57534E] border border-[#E7E5E4] hover:border-[#006B3F]/40 hover:text-[#1C1917]'
+                    : 'bg-[#FAF9F6] dark:bg-[#1F2622] text-[#57534E] dark:text-[#A3ACA6] border border-[#E7E5E4] dark:border-[#2A332E] hover:border-[#006B3F]/40 dark:hover:border-[#34D399]/45 hover:text-[#1C1917] dark:hover:text-[#F3F4F2]'
                 }`}
               >
                 {tab.label}
@@ -173,7 +176,7 @@ export function RankingList({
         </div>
       </div>
 
-      <ol className="divide-y divide-[#E7E5E4]">
+      <ol className="divide-y divide-[#E7E5E4] dark:divide-[#2A332E]">
         {visibleOptions.map((opt, index) => {
           const rank = index + 1;
           const isWinner = opt.id === comparison.winner.id;
@@ -198,7 +201,9 @@ export function RankingList({
               key={opt.id}
               data-testid={`ranking-row-${opt.id}`}
               className={`px-4 py-3.5 sm:px-6 transition-colors duration-150 ${
-                isWinner ? 'bg-[#E8F3EE]/55' : 'hover:bg-[#FAF9F6]'
+                isWinner
+                  ? 'bg-[#E8F3EE]/55 dark:bg-[#11251B]'
+                  : 'hover:bg-[#FAF9F6] dark:hover:bg-[#1C221E]'
               }`}
             >
               <div className="flex items-center justify-between gap-3">
@@ -206,7 +211,7 @@ export function RankingList({
                 <div className="flex items-center gap-3 min-w-0">
                   <span
                     className={`font-display font-tabular w-7 shrink-0 text-sm sm:text-base font-extrabold ${
-                      isWinner ? 'text-[#006B3F]' : 'text-[#78716C]'
+                      isWinner ? 'text-[#006B3F] dark:text-[#34D399]' : 'text-[#78716C] dark:text-[#8B9690]'
                     }`}
                     aria-label={`Puesto ${rank}`}
                   >
@@ -223,7 +228,7 @@ export function RankingList({
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                      <span className="font-semibold text-sm sm:text-[15px] text-[#1C1917] truncate">
+                      <span className="font-semibold text-sm sm:text-[15px] text-[#1C1917] dark:text-[#F3F4F2] truncate">
                         {opt.name}
                       </span>
                       <button
@@ -231,7 +236,7 @@ export function RankingList({
                         onClick={() => setSelectedInfoOption(opt)}
                         aria-label={`Más información sobre ${opt.name}`}
                         title={`Más información sobre ${opt.name}`}
-                        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#78716C] transition-colors hover:bg-[#E8F3EE] hover:text-[#006B3F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F]"
+                        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#78716C] dark:text-[#8B9690] transition-colors hover:bg-[#E8F3EE] dark:hover:bg-[#143024] hover:text-[#006B3F] dark:hover:text-[#34D399] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399]"
                       >
                         <Info className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -241,30 +246,30 @@ export function RankingList({
                     </div>
 
                     {opt.perk && (
-                      <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#006B3F] leading-snug">
+                      <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#006B3F] dark:text-[#6EE7B7] leading-snug">
                         {opt.perk}
                       </p>
                     )}
 
-                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#57534E]">
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#57534E] dark:text-[#A3ACA6]">
                       {displayMode === 'unit' ? (
                         <span className="font-tabular">
-                          {amountLabel}: <strong className="font-semibold text-[#1C1917]">{totalFormatted}</strong>
+                          {amountLabel}: <strong className="font-semibold text-[#1C1917] dark:text-[#F3F4F2]">{totalFormatted}</strong>
                         </span>
                       ) : (
                         <span className="font-tabular">
-                          1 R$ = <strong className="font-semibold text-[#1C1917]">{unitFormatted}</strong>
+                          1 R$ = <strong className="font-semibold text-[#1C1917] dark:text-[#F3F4F2]">{unitFormatted}</strong>
                         </span>
                       )}
 
                       {opt.editable && !isEditing && (
                         <>
-                          <span aria-hidden="true" className="text-[#D6D3D1]">·</span>
+                          <span aria-hidden="true" className="text-[#D6D3D1] dark:text-[#3A453F]">·</span>
                           <button
                             type="button"
                             onClick={() => startEditing(opt)}
                             aria-label={`Ajustar cotización de ${opt.name}`}
-                            className="inline-flex items-center gap-1 font-semibold text-[#006B3F] hover:text-[#005230] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] rounded"
+                            className="inline-flex items-center gap-1 font-semibold text-[#006B3F] dark:text-[#34D399] hover:text-[#005230] dark:hover:text-[#6EE7B7] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399] rounded"
                           >
                             <Pencil className="h-3 w-3" aria-hidden="true" />
                             <span>Ajustar</span>
@@ -273,12 +278,12 @@ export function RankingList({
                       )}
                       {opt.isManualOverride && !isEditing && (
                         <>
-                          <span aria-hidden="true" className="text-[#D6D3D1]">·</span>
+                          <span aria-hidden="true" className="text-[#D6D3D1] dark:text-[#3A453F]">·</span>
                           <button
                             type="button"
                             onClick={() => onResetOverride(opt.id)}
                             aria-label={`Restablecer valor de ${opt.name}`}
-                            className="inline-flex items-center gap-1 font-medium text-[#78716C] hover:text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] rounded"
+                            className="inline-flex items-center gap-1 font-medium text-[#78716C] dark:text-[#A3ACA6] hover:text-[#1C1917] dark:hover:text-[#F3F4F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B3F] dark:focus-visible:ring-[#34D399] rounded"
                           >
                             <RotateCcw className="h-3 w-3" aria-hidden="true" />
                             <span>Restablecer</span>
@@ -293,14 +298,14 @@ export function RankingList({
                 <div className="text-right shrink-0">
                   <p
                     className={`font-display font-tabular text-base sm:text-lg font-extrabold leading-tight ${
-                      isWinner ? 'text-[#006B3F]' : 'text-[#1C1917]'
+                      isWinner ? 'text-[#006B3F] dark:text-[#34D399]' : 'text-[#1C1917] dark:text-[#F3F4F2]'
                     }`}
                   >
                     {displayMode === 'unit' ? unitFormatted : totalFormatted}
                   </p>
                   <p
                     className={`text-[11px] font-medium font-tabular mt-0.5 ${
-                      isWinner ? 'text-[#006B3F]' : 'text-[#78716C]'
+                      isWinner ? 'text-[#006B3F] dark:text-[#6EE7B7]' : 'text-[#78716C] dark:text-[#8B9690]'
                     }`}
                   >
                     {isWinner
@@ -319,11 +324,11 @@ export function RankingList({
                     e.preventDefault();
                     commitEditing(opt);
                   }}
-                  className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FAF9F6] p-3 border border-[#E7E5E4]"
+                  className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FAF9F6] dark:bg-[#0E1110] p-3 border border-[#E7E5E4] dark:border-[#2A332E]"
                 >
                   <label
                     htmlFor={`edit-rate-${opt.id}`}
-                    className="text-xs font-semibold text-[#57534E] whitespace-nowrap"
+                    className="text-xs font-semibold text-[#57534E] dark:text-[#A3ACA6] whitespace-nowrap"
                   >
                     1 R$ en {opt.name} ({comparison.currency}):
                   </label>
@@ -338,7 +343,7 @@ export function RankingList({
                         setDraftValue(e.target.value.replace(/[^0-9.,]/g, ''));
                         if (errorMsg) setErrorMsg('');
                       }}
-                      className="h-10 w-28 rounded-xl border border-[#D6D3D1] bg-white px-3 text-sm font-bold font-tabular text-[#1C1917] focus:border-[#006B3F] focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
+                      className="h-10 w-28 rounded-xl border border-[#D6D3D1] dark:border-[#3A453F] bg-white dark:bg-[#161B18] px-3 text-sm font-bold font-tabular text-[#1C1917] dark:text-[#F3F4F2] focus:border-[#006B3F] dark:focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"
                     />
                     <button
                       type="submit"
@@ -352,13 +357,13 @@ export function RankingList({
                       type="button"
                       onClick={cancelEditing}
                       aria-label={`Cancelar edición de ${opt.name}`}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7E5E4] bg-white text-[#57534E] hover:text-[#1C1917] transition-colors"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7E5E4] dark:border-[#2A332E] bg-white dark:bg-[#1F2622] text-[#57534E] dark:text-[#A3ACA6] hover:text-[#1C1917] dark:hover:text-[#F3F4F2] transition-colors"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                   {errorMsg && (
-                    <p className="w-full text-xs font-medium text-[#B91C1C]" role="alert">
+                    <p className="w-full text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" role="alert">
                       {errorMsg}
                     </p>
                   )}
@@ -369,7 +374,7 @@ export function RankingList({
         })}
       </ol>
 
-      <div className="border-t border-[#E7E5E4] bg-[#FAF9F6]/60 px-5 py-3 text-[11px] text-[#57534E]">
+      <div className="border-t border-[#E7E5E4] dark:border-[#2A332E] bg-[#FAF9F6]/60 dark:bg-[#121614] px-5 py-3 text-[11px] text-[#57534E] dark:text-[#A3ACA6]">
         {isArgentina
           ? 'Fuente en vivo: CriptoYa Pix (BRL-ARS real con spread), CriptoYa AL30 MEP, DolarApi y Binance. Los beneficios (seguro de viaje, cashback o cuentas USD) dependen de las condiciones vigentes de cada app.'
           : 'Fuente en vivo: Open Exchange Rates y Binance USDT/BRL. Los valores pueden variar según el spread de cada banco o billetera.'}
